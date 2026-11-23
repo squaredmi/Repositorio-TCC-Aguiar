@@ -1,5 +1,6 @@
+
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { Router, RouterLink } from '@angular/router';
 
 @Component({
   selector: 'app-faixa-inferior',
@@ -9,5 +10,15 @@ import { RouterLink } from '@angular/router';
   styleUrl: './faixa-inferior.scss',
 })
 export class FaixaInferior {
+
+  constructor(private router: Router) {}
+
+  get estaNaPaginaContato(): boolean {
+    return this.router.url.startsWith('/contato');
+  }
+
+  get estaNaPaginaEspecificidades(): boolean {
+    return this.router.url.startsWith('/especificidades');
+  }
 
 }

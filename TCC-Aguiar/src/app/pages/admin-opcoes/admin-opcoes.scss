@@ -1,0 +1,137 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Estrutura principal */
+
+.pagina-admin-opcoes {
+  position: relative;
+
+  width: 100%;
+  min-height: 100dvh;
+
+  box-sizing: border-box;
+
+  background-color: #a4c7e9;
+}
+
+/* Título */
+
+.titulo-admin-opcoes {
+  position: absolute;
+
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+
+  width: 100%;
+  margin: 0;
+
+  color: #2b2b87;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+/* Botões */
+
+.botao-admin {
+  position: absolute;
+
+  width: 33.33vw;
+  height: 28.52vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  box-sizing: border-box;
+  padding: 20px;
+
+  background-color: #204076;
+  border: none;
+  border-radius: 53px;
+
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 700;
+
+  text-align: center;
+
+  cursor: pointer;
+}
+
+/* Ver lista de usuários */
+
+.usuarios {
+  left: 19vw;
+  top: 21.58vh;
+}
+
+/* Denúncias */
+
+.denuncias {
+  left: 54.33vw;
+  top: 21.58vh;
+}
+
+/* Excluir conta */
+
+.excluir {
+  left: 36.5vw;
+  top: 53vh;
+}
+
+/* Telas menores */
+
+@media (max-width: 1100px) {
+
+  .botao-admin {
+    font-size: 26px;
+    border-radius: 35px;
+  }
+
+}
+
+@media (max-width: 700px) {
+
+  .pagina-admin-opcoes {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+    padding: 20px;
+  }
+
+  .titulo-admin-opcoes {
+    position: relative;
+    top: auto;
+    font-size: clamp(48px, 12vw, 72px);
+  }
+
+  .botao-admin {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    min-height: 180px;
+
+    font-size: 24px;
+  }
+
+  app-faixa-inferior {
+    width: 100%;
+    margin-top: 20px;
+  }
+
+}

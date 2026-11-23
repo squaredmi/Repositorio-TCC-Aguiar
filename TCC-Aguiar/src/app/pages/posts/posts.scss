@@ -1,0 +1,224 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+/* Estrutura principal */
+
+.pagina-posts {
+  position: relative;
+
+  width: 100%;
+  min-height: 100dvh;
+  height: auto;
+
+  box-sizing: border-box;
+  display: flow-root;
+
+  overflow: visible;
+
+  background-color: #a4c7e9;
+
+  padding-bottom: 0;
+}
+
+/* Título */
+
+.titulo-posts {
+  position: absolute;
+
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+
+  width: 100%;
+  margin: 0;
+
+  color: #2b2b87;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+
+  text-align: center;
+
+  z-index: 2;
+}
+
+/* Botões de acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+
+  width: clamp(80px, 8.33vw, 120px);
+  height: clamp(80px, 8.33vw, 120px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 30px;
+
+  cursor: default;
+
+  z-index: 2;
+}
+
+.botao-microfone {
+  left: 14.72vw;
+  top: 12.21vh;
+
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: 27.36vw;
+  top: 12.21vh;
+
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Botão fazer seu post */
+
+.botao-fazer-post {
+  position: absolute;
+
+  left: 73.33vw;
+  top: 12.21vh;
+
+  width: 23.61vw;
+  height: 11.72vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+  box-sizing: border-box;
+
+  background-color: #bc93ee;
+  border: none;
+  border-radius: 20px;
+
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 700;
+
+  text-align: center;
+
+  cursor: pointer;
+
+  z-index: 2;
+}
+
+/* Lista de publicações */
+
+.lista-posts {
+  display: grid;
+
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  column-gap: 2.5vw;
+  row-gap: 3.71vh;
+
+  width: 84.17vw;
+
+  margin-left: 14.17vw;
+  margin-top: 26.76vh;
+}
+
+/* Pré-visualização individual */
+
+.cartao-post {
+  width: 100%;
+  height: clamp(220px, 27.34vh, 295px);
+
+  box-sizing: border-box;
+
+  background-color: #ffffff;
+  border-radius: 0;
+
+  cursor: pointer;
+}
+
+/* Faixa inferior */
+
+app-faixa-inferior {
+  display: block;
+  position: relative;
+  margin-top: 40px;
+}
+
+/* Telas médias */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+
+  .lista-posts {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+
+    width: calc(100% - 260px);
+    margin-left: 230px;
+
+    column-gap: 24px;
+    row-gap: 30px;
+  }
+
+  .botao-fazer-post {
+    font-size: 22px;
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Celulares */
+
+@media (max-width: 700px) {
+
+  .pagina-posts {
+    padding: 16px;
+    padding-bottom: 0;
+  }
+
+  .titulo-posts {
+    position: relative;
+    top: auto;
+
+    font-size: clamp(48px, 12vw, 72px); 
+  }
+
+  .botao-microfone,
+  .botao-libras,
+  .botao-fazer-post {
+    position: relative;
+    top: auto;
+    left: auto;
+  }
+
+  .lista-posts {
+    grid-template-columns: 1fr;
+
+    width: 100%;
+    margin: 30px 0 0;
+
+    gap: 24px;
+  }
+
+  .cartao-post {
+    height: 280px;
+  }
+}

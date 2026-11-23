@@ -1,0 +1,257 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.pagina-contato {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #a4c7e9;
+}
+
+/* Título */
+
+.titulo-contato {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Cartões */
+
+.cartao-contato,
+.cartao-pix {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+
+  width: clamp(540px, 44vw, 800px);
+  box-sizing: border-box;
+
+  background-color: #fffafa;
+  border-radius: 10px;
+}
+
+/* Primeiro cartão */
+
+.cartao-contato {
+  top: clamp(140px, 13.5vh, 146px);
+  height: clamp(245px, 24vh, 260px);
+}
+
+/* Títulos dos cartões */
+
+.cartao-contato h2,
+.cartao-pix h2 {
+  position: absolute;
+  left: 0;
+  width: 100%;
+  margin: 0;
+
+  color: #000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(19px, 1.95vw, 28px);
+  font-weight: 700;
+  text-align: center;
+}
+
+.cartao-contato h2 {
+  top: 7px;
+}
+
+/* Textos */
+
+.cartao-contato p,
+.cartao-pix p {
+  position: absolute;
+  left: 10px;
+  margin: 0;
+
+  color: #000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(17px, 1.67vw, 24px);
+  font-weight: 700;
+}
+
+.email-edvan {
+  top: 90px;
+}
+
+.email-mikael {
+  top: 155px;
+}
+
+/* Segundo cartão */
+
+.cartao-pix {
+  top: clamp(395px, 38.5vh, 416px);
+  height: clamp(285px, 28vh, 302px);
+}
+
+.cartao-pix h2 {
+  top: 15px;
+}
+
+.pix-edvan {
+  top: 105px;
+}
+
+.pix-mikael {
+  top: 190px;
+}
+
+/* Botões de acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  right: clamp(16px, 1.25vw, 36px);
+
+  width: clamp(80px, 8.33vw, 120px);
+  height: clamp(80px, 8.33vw, 120px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 30px;
+  cursor: default;
+}
+
+.botao-microfone {
+  top: 24.3vh;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  top: 41.7vh;
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Telas médias */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+
+  .cartao-contato,
+  .cartao-pix {
+    width: 58vw;
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    right: 12px;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Celulares e telas pequenas */
+
+@media (max-width: 700px) {
+
+  .pagina-contato {
+    min-height: 100dvh;
+    padding: 16px;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 24px;
+  }
+
+  .titulo-contato {
+    position: relative;
+    top: auto;
+    font-size: clamp(48px, 12vw, 72px);
+    order: 0;
+  }
+
+  .cartao-contato,
+  .cartao-pix {
+    position: relative;
+    top: auto;
+    left: auto;
+    transform: none;
+
+    width: 100%;
+    max-width: 560px;
+    flex-shrink: 0;
+  }
+
+  .cartao-contato {
+    order: 1;
+    height: 220px;
+  }
+
+  .cartao-pix {
+    order: 2;
+    height: 250px;
+  }
+
+  .cartao-contato h2,
+  .cartao-pix h2 {
+    font-size: 20px;
+    padding: 0 8px;
+  }
+
+  .cartao-contato p,
+  .cartao-pix p {
+    font-size: 19px;
+  }
+
+  .email-edvan {
+    top: 90px;
+  }
+
+  .email-mikael {
+    top: 150px;
+  }
+
+  .pix-edvan {
+    top: 105px;
+  }
+
+  .pix-mikael {
+    top: 175px;
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    position: relative;
+    top: auto;
+    right: auto;
+
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .botao-microfone {
+    order: 3;
+  }
+
+  .botao-libras {
+    order: 4;
+  }
+}

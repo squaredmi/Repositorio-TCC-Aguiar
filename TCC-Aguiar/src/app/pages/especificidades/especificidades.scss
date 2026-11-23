@@ -1,0 +1,249 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.pagina-especificidades {
+  position: relative;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #a4c7e9;
+}
+
+/* Título */
+
+.titulo-especificidades {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Botões das especificidades */
+
+.botao-especificidade {
+  position: absolute;
+
+  width: clamp(260px, 23.61vw, 453px);
+  height: clamp(95px, 11.72vh, 127px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  padding: 8px;
+  box-sizing: border-box;
+
+  border: none;
+  border-radius: 10px;
+
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.22vw, 43px);
+  font-weight: 700;
+  text-align: center;
+  line-height: 1.2;
+
+  cursor: pointer;
+}
+
+/* Botão 1 - Transtorno do Espectro Autista */
+
+.botao-autismo {
+  left: 7.78%;
+  top: 24.32%;
+  background-color: #63058b;
+}
+
+/* Botão 2 - TDAH */
+
+.botao-tdah {
+  left: 35%;
+  top: 24.32%;
+  background-color: #bc0877;
+}
+
+/* Botão 3 - Discalculia */
+
+.botao-discalculia {
+  left: 62.29%;
+  top: 24.32%;
+  background-color: #058b05;
+}
+
+/* Botão 4 - Dislexia */
+
+.botao-dislexia {
+  left: 19.58%;
+  top: 53.42%;
+  background-color: #8b5305;
+}
+
+/* Botão 5 - Síndrome de Tourette */
+
+.botao-tourette {
+  left: 50.49%;
+  top: 53.42%;
+  background-color: #8b0507;
+}
+
+/* Botões de acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  right: clamp(16px, 1.25vw, 36px);
+
+  width: clamp(80px, 8.33vw, 120px);
+  height: clamp(80px, 8.33vw, 120px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 30px;
+  cursor: default;
+}
+
+.botao-microfone {
+  top: 24.3vh;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  top: 41.7vh;
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Telas médias */
+
+@media (max-width: 1100px) and (min-width: 701px) {
+
+  .botao-especificidade {
+    width: 26vw;
+    height: 100px;
+    font-size: 24px;
+  }
+
+  .botao-autismo {
+    left: 4%;
+  }
+
+  .botao-tdah {
+    left: 37%;
+  }
+
+  .botao-discalculia {
+    left: 70%;
+  }
+
+  .botao-dislexia {
+    left: 20%;
+    top: 48%;
+  }
+
+  .botao-tourette {
+    left: 54%;
+    top: 48%;
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    right: 12px;
+    width: 72px;
+    height: 72px;
+  }
+}
+
+/* Celulares e telas pequenas */
+
+@media (max-width: 700px) {
+
+  .pagina-especificidades {
+    min-height: 100dvh;
+    padding: 16px;
+    overflow: visible;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .titulo-especificidades {
+    position: relative;
+    top: auto;
+    font-size: clamp(48px, 12vw, 72px);
+    order: 0;
+  }
+
+  .botao-especificidade {
+    position: relative;
+    top: auto;
+    left: auto;
+
+    width: 100%;
+    max-width: 453px;
+    height: 127px;
+    flex-shrink: 0;
+
+    font-size: 28px;
+  }
+
+  .botao-autismo {
+    order: 1;
+  }
+
+  .botao-tdah {
+    order: 2;
+  }
+
+  .botao-discalculia {
+    order: 3;
+  }
+
+  .botao-dislexia {
+    order: 4;
+  }
+
+  .botao-tourette {
+    order: 5;
+  }
+
+  .botao-microfone,
+  .botao-libras {
+    position: relative;
+    top: auto;
+    right: auto;
+
+    width: 64px;
+    height: 64px;
+    border-radius: 18px;
+  }
+
+  .botao-microfone {
+    order: 6;
+  }
+
+  .botao-libras {
+    order: 7;
+  }
+}

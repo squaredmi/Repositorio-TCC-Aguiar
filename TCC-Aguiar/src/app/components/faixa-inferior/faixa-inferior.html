@@ -1,10 +1,18 @@
+
 <div class="faixa-inferior">
-  <a class="botao-especificidades" routerLink="/especificidades">
-    CONHEÇA MAIS SOBRE
-    AS ESPECIFICIDADES
+
+  <a
+    class="botao-especificidades"
+    [routerLink]="estaNaPaginaEspecificidades ? '/home' : '/especificidades'"
+  >
+    {{ estaNaPaginaEspecificidades ? 'IR PARA HOME' : 'CONHEÇA MAIS SOBRE AS ESPECIFICIDADES' }}
   </a>
 
-  <a class="botao-contato" routerLink="/contato">
-    CONTATE-NOS
+  <a
+    class="botao-contato"
+    [routerLink]="estaNaPaginaContato ? '/home' : '/contato'"
+  >
+    {{ estaNaPaginaContato ? 'IR PARA HOME' : 'CONTATE-NOS' }}
   </a>
+
 </div>

@@ -1,0 +1,123 @@
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.pagina-seguidores {
+  position: relative;
+  display: flow-root;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  padding-bottom: clamp(190px, 20vh, 240px);
+  background-color: #a4c7e9;
+}
+
+.titulo-perfil {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+  z-index: 2;
+}
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  width: clamp(65px, 5.2vw, 100px);
+  height: clamp(65px, 5.2vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 25px;
+  cursor: default;
+  z-index: 3;
+}
+
+.botao-microfone {
+  left: 14.17vw;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: calc(14.17vw + clamp(75px, 6.2vw, 119px));
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+.titulo-seguidores {
+  position: absolute;
+  left: 14.17vw;
+  top: 20.5vh;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(48px, 4.65vw, 89.3px);
+  font-weight: 800;
+  text-align: left;
+}
+
+.lista-seguidores {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: 1.6vw;
+  row-gap: 2.93vh;
+  width: 84.86vw;
+  margin-left: 14.17vw;
+  margin-top: 32.92vh;
+  box-sizing: border-box;
+}
+
+.cartao-seguidor {
+  position: relative;
+  width: 100%;
+  height: 11.72vh;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #edffa4;
+  border: none;
+  border-radius: 53px;
+  cursor: pointer;
+}
+
+.foto-seguidor {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20.41%;
+  aspect-ratio: 1 / 1;
+  background-color: #b9b9b9;
+  border-radius: 50%;
+}
+
+.nome-seguidor {
+  position: absolute;
+  left: 30%;
+  top: 16.67%;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(22px, 2.5vw, 48px);
+  font-weight: 700;
+  text-align: left;
+}
+
+.cartao-seguidor:hover {
+  filter: brightness(0.97);
+}
