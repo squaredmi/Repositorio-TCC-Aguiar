@@ -40,6 +40,44 @@
   z-index: 2;
 }
 
+/* Botões de acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+
+  top: clamp(12px, 2.44vh, 36px);
+
+  width: clamp(65px, 5.2vw, 100px);
+  height: clamp(65px, 5.2vw, 100px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 25px;
+
+  cursor: default;
+  z-index: 3;
+}
+
+.botao-microfone {
+  left: 14.17vw;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: calc(14.17vw + clamp(75px, 6.2vw, 119px));
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
 /* Botões */
 
 .botao-admin {

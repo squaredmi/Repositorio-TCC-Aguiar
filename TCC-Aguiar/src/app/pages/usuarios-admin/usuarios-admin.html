@@ -1,0 +1,71 @@
+<div class="pagina-usuarios-admin">
+  <app-sidebar></app-sidebar>
+
+  <h1 class="titulo-admin">Admin</h1>
+
+  <!-- Botões de acessibilidade -->
+  <button class="botao-microfone" type="button" aria-label="Microfone">
+    <svg viewBox="0 0 24 24" fill="none" stroke="black"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <rect x="9" y="2" width="6" height="13" rx="3"></rect>
+      <path d="M5 11a7 7 0 0 0 14 0"></path>
+      <path d="M12 18v4M8 22h8"></path>
+    </svg>
+  </button>
+
+  <button class="botao-libras" type="button" aria-label="Libras">
+    <svg viewBox="0 0 24 24" fill="none" stroke="black"
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"></path>
+      <path d="M11 10V3.5a1.5 1.5 0 0 1 3 0V11"></path>
+      <path d="M14 10V5a1.5 1.5 0 0 1 3 0v8"></path>
+      <path d="M8 11 6.5 9.5a1.5 1.5 0 0 0-2.1 2.1l4.2 7A5 5 0 0 0 13 21h1a5 5 0 0 0 5-5v-3"></path>
+    </svg>
+  </button>
+
+  <div class="barra-busca">
+    <input
+      type="text"
+      placeholder="Buscar..."
+      aria-label="Buscar usuários"
+    />
+
+    <button type="button" aria-label="Pesquisar">
+      <svg viewBox="0 0 100 100" aria-hidden="true">
+        <circle
+          cx="42"
+          cy="42"
+          r="25"
+          fill="none"
+          stroke="black"
+          stroke-width="8"
+        />
+        <path
+          d="M60 60 L82 82"
+          fill="none"
+          stroke="black"
+          stroke-width="9"
+          stroke-linecap="round"
+        />
+      </svg>
+    </button>
+  </div>
+
+  <section class="lista-usuarios">
+    @for (usuario of usuarios; track usuario.id) {
+      <div class="cartao-usuario">
+        <div class="foto-usuario"></div>
+
+        <span class="nome-usuario">
+          {{ usuario.nome }}
+        </span>
+
+        <button class="ver-mais" type="button">
+          Ver Mais
+        </button>
+      </div>
+    }
+  </section>
+
+  <app-faixa-inferior></app-faixa-inferior>
+</div>

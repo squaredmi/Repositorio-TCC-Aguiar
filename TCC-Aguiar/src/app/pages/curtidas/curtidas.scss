@@ -1,0 +1,114 @@
+.pagina-curtidas {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #a4c7e9;
+  overflow: visible;
+  padding-bottom: clamp(190px, 20vh, 240px);
+}
+
+/* Título superior */
+
+.titulo-opcoes {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+}
+
+/* Acessibilidade */
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  width: clamp(65px, 5.2vw, 100px);
+  height: clamp(65px, 5.2vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 25px;
+  cursor: default;
+  z-index: 3;
+}
+
+.botao-microfone {
+  left: 14.17vw;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: calc(14.17vw + clamp(75px, 6.2vw, 119px));
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Cabeçalho das curtidas */
+
+.titulo-curtidas {
+  position: absolute;
+
+  left: 18.26vw;
+  top: 32.52vh;
+
+  width: 76vw;
+  height: 10.94vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #ffffff;
+  border-radius: clamp(30px, 2.78vw, 53px);
+
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(32px, 4.17vw, 80px);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Lista de posts */
+
+.lista-posts-curtidos {
+  position: relative;
+
+  width: 84.86vw;
+  margin-left: 14.17vw;
+
+  padding-top: 52.05vh;
+
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+
+  column-gap: 2.78vw;
+  row-gap: 3.91vh;
+}
+
+/* Cards */
+
+.cartao-post {
+  width: 100%;
+  height: clamp(220px, 27.34vh, 295px);
+
+  background-color: #ffffff;
+}
+
+/* Rolagem */
+
+.pagina-curtidas {
+  height: auto;
+}

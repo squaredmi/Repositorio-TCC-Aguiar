@@ -11,10 +11,20 @@ import { Amigos } from './pages/amigos/amigos';
 import { Seguidores } from './pages/seguidores/seguidores';
 import { Admin } from './pages/admin/admin';
 import { AdminOpcoes } from './pages/admin-opcoes/admin-opcoes';
+import { UsuariosAdmin } from './pages/usuarios-admin/usuarios-admin';
+import { ExcluirUsuarios } from './pages/excluir-usuarios/excluir-usuarios';
+import { DenunciasAdmin } from './pages/denuncias-admin/denuncias-admin';
+import { LerDenuncia } from './pages/ler-denuncia/ler-denuncia';
 import { Opcoes } from './pages/opcoes/opcoes';
 import { ConfirmarSenha } from './pages/confirmar-senha/confirmar-senha';
 import { AlterarNomeUsuario } from './pages/alterar-nome-usuario/alterar-nome-usuario';
 import { AlterarSenha } from './pages/alterar-senha/alterar-senha';
+import { Curtidas } from './pages/curtidas/curtidas';
+import { Denuncia } from './pages/denuncia/denuncia';
+import { Denunciar } from './pages/denunciar/denunciar';
+import { ExcluirConta } from './pages/excluir-conta/excluir-conta';
+import { MensagemExclusao } from './pages/mensagem-exclusao/mensagem-exclusao';
+import { ContaExcluida } from './pages/conta-excluida/conta-excluida';
 import { Contato } from './pages/contato/contato';
 import { Especificidades } from './pages/especificidades/especificidades';
 
@@ -42,6 +52,18 @@ export const routes: Routes = [
   { path: 'admin-opcoes',
     component: AdminOpcoes
   },
+  { path: 'usuarios-admin',
+    component: UsuariosAdmin
+  },
+  { path: 'excluir-usuarios',
+    component: ExcluirUsuarios
+  },
+  { path: 'denuncias-admin',
+    component: DenunciasAdmin
+  },
+  { path: 'ler-denuncia',
+    component: LerDenuncia
+  },
   {
     path: 'home',
     component: Home
@@ -55,7 +77,8 @@ export const routes: Routes = [
     component: Posts },
   { 
     path: 'perfil',
-    component: Perfil },
+    component: Perfil
+  },
   { path: 'amigos',
     component: Amigos
   },
@@ -74,6 +97,24 @@ export const routes: Routes = [
   },
   { path: 'alterar-senha',
     component: AlterarSenha
+  },
+  { path: 'curtidas',
+    component: Curtidas
+  },
+  { path: 'denuncia',
+    component: Denuncia    
+  },
+  { path: 'denunciar',
+    component: Denunciar
+  },
+  { path: 'excluir-conta',
+    component: ExcluirConta
+  },
+  { path: 'mensagem-exclusao',
+    component: MensagemExclusao
+  },
+  { path: 'conta-excluida',
+    component: ContaExcluida
   },
   {
     path: 'contato',
