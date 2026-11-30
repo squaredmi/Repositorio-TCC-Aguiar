@@ -1,0 +1,52 @@
+.botao-voltar {
+  position: absolute;
+  left: clamp(16px, 1.67vw, 32px);
+  top: clamp(16px, 1.67vh, 32px);
+  width: clamp(50px, 4.17vw, 80px);
+  height: clamp(50px, 4.17vw, 80px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.botao-voltar svg {
+  width: 75%;
+  height: 75%;
+}
+.pagina-escrever-comentarios {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  min-height: 100vh;
+  background-color: #a4c7e9;
+  overflow: hidden;
+}
+
+.cartao-escrever-comentarios {
+  position: absolute;
+  left: 4.17vw;
+  top: 6.19vh;
+  width: 90.07vw;
+  height: 79.59vh;
+
+  background-color: white;
+  border-radius: clamp(20px, 1.74vw, 33px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.cartao-escrever-comentarios p {
+  margin: 0;
+  color: black;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(32px, 3.33vw, 64px);
+  font-weight: 500;
+  text-align: center;
+}

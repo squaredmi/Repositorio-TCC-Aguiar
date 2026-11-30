@@ -1,0 +1,128 @@
+
+.pagina-criar-post {
+  position: relative;
+  width: 100%;
+  min-height: 100vh;
+  background-color: #a4c7e9;
+  overflow: visible;
+  height: 100vh;
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* Botão voltar */
+
+.botao-voltar {
+  position: absolute;
+
+  left: clamp(16px, 1.67vw, 32px);
+  top: clamp(16px, 1.67vh, 32px);
+
+  width: clamp(50px, 4.17vw, 80px);
+  height: clamp(50px, 4.17vw, 80px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.botao-voltar svg {
+  width: 75%;
+  height: 75%;
+}
+
+/* Cartão de anexar imagem */
+
+.cartao-anexar-imagem {
+  position: absolute;
+
+  left: 4.17vw;
+  top: 6.19vh;
+
+  width: 90.07vw;
+  height: 79.59vh;
+
+  background-color: #ffffff;
+  border-radius: clamp(20px, 1.74vw, 33px);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* Texto Anexar Imagem */
+
+.texto-anexar-imagem {
+  margin: 0;
+
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(32px, 3.33vw, 64px);
+  font-weight: 500;
+  text-align: center;
+}
+
+/* Campo da legenda */
+
+.campo-legenda {
+  position: absolute;
+
+  left: 4.17vw;
+  top: 86vh;
+
+  width: 62vw;
+  height: 6vh;
+
+  box-sizing: border-box;
+  padding: 0;
+
+  background-color: transparent;
+  border: none;
+  outline: none;
+  resize: none;
+
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.5vw, 48px);
+  font-weight: 500;
+  text-align: justify;
+  line-height: 1.2;
+  overflow: hidden;
+}
+
+.campo-legenda::placeholder {
+  color: #000000;
+  opacity: 1;
+}
+
+
+/* Botão Postar! */
+
+.botao-postar {
+  position: absolute;
+
+  left: 68vw;
+  top: 88.28vh;
+
+  width: 28.33vw;
+  height: 10.55vh;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  background-color: #1d63b3;
+  color: #ffffff;
+
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(24px, 2.78vw, 40px);
+  font-weight: 700;
+
+  border: none;
+  border-radius: clamp(30px, 2.78vw, 53px);
+  cursor: pointer;
+}

@@ -6,6 +6,10 @@ import { Sidebar } from './components/sidebar/sidebar';
 import { Home } from './pages/home/home';
 import { Busca } from './pages/busca/busca';
 import { Posts } from './pages/posts/posts';
+import { CriarPost } from './pages/criar-post/criar-post';
+import { VerPost } from './pages/ver-post/ver-post';
+import { Comentarios } from './pages/comentarios/comentarios';
+import { EscreverComentarios } from './pages/escrever-comentarios/escrever-comentarios';
 import { Perfil } from './pages/perfil/perfil';
 import { Amigos } from './pages/amigos/amigos';
 import { Seguidores } from './pages/seguidores/seguidores';
@@ -74,7 +78,20 @@ export const routes: Routes = [
   },
   { 
     path: 'posts',
-    component: Posts },
+    component: Posts
+  },
+  { path: 'criar-post',
+    component: CriarPost
+  },
+  { path: 'ver-post',
+    component: VerPost
+  },
+  { path: 'comentarios',
+    component: Comentarios
+  },
+  { path: 'escrever-comentarios',
+    component: EscreverComentarios
+  },
   { 
     path: 'perfil',
     component: Perfil
