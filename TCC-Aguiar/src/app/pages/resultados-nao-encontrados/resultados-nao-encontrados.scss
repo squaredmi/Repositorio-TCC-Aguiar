@@ -1,0 +1,139 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.pagina-resultados {
+  position: relative;
+  display: flow-root;
+  width: 100%;
+  min-height: 100dvh;
+  box-sizing: border-box;
+  background-color: #a4c7e9;
+}
+
+// TÍTULO
+
+.titulo-busca {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+  z-index: 2;
+}
+
+// ACESSIBILIDADE
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  width: clamp(65px, 5.2vw, 100px);
+  height: clamp(65px, 5.2vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 25px;
+  cursor: default;
+  z-index: 3;
+}
+
+.botao-microfone {
+  left: 14.17vw;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: calc(14.17vw + clamp(75px, 6.2vw, 119px));
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+// BARRA DE BUSCA
+
+.barra-busca {
+  position: absolute;
+  left: 26.94vw;
+  top: 19vh;
+  width: 46.12vw;
+  height: 8vh;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 50px;
+  padding: 0 2vw;
+}
+
+.barra-busca input {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 2vw, 38px);
+}
+
+.barra-busca input::placeholder {
+  color: #888888;
+}
+
+.barra-busca button {
+  width: clamp(40px, 4vw, 76px);
+  height: clamp(40px, 4vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.barra-busca button svg {
+  width: 75%;
+  height: 75%;
+}
+
+// CARTÃO CORAL
+
+.cartao-resultados {
+  position: absolute;
+  left: 23.19vw;
+  top: 30.47vh;
+  width: 53.54vw;
+  height: 46.39vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  background-color: #f6988a;
+  border-radius: 40px;
+  padding: 3vw;
+}
+
+.cartao-resultados p {
+  width: 100%;
+  margin: 0;
+  color: #ffffff;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(36px, 3.75vw, 72px);
+  font-weight: 800;
+  text-align: center;
+}

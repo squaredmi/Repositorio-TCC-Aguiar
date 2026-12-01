@@ -1,0 +1,230 @@
+
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100dvh;
+}
+
+.pagina-resultados-busca {
+  position: relative;
+  display: flow-root;
+  width: 100%;
+  min-height: 205vh;
+  box-sizing: border-box;
+  overflow-x: hidden;
+  background-color: #a4c7e9;
+}
+
+// TÍTULO PRINCIPAL
+
+.titulo-busca {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  left: 0;
+  width: 100%;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(64px, 6.67vw, 110px);
+  font-weight: 800;
+  text-align: center;
+  z-index: 2;
+}
+
+// ACESSIBILIDADE
+
+.botao-microfone,
+.botao-libras {
+  position: absolute;
+  top: clamp(12px, 2.44vh, 36px);
+  width: clamp(65px, 5.2vw, 100px);
+  height: clamp(65px, 5.2vw, 100px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 25px;
+  cursor: default;
+  z-index: 3;
+}
+
+.botao-microfone {
+  left: 14.17vw;
+  background-color: #f4a261;
+}
+
+.botao-libras {
+  left: calc(14.17vw + clamp(75px, 6.2vw, 119px));
+  background-color: #7960e8;
+}
+
+.botao-microfone svg,
+.botao-libras svg {
+  width: 75%;
+  height: 75%;
+}
+
+// BARRA DE BUSCA
+
+.barra-busca {
+  position: absolute;
+  left: 26.94vw;
+  top: 17vh;
+  width: 46.12vw;
+  height: 8vh;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  background-color: #ffffff;
+  border-radius: 50px;
+  padding: 0 2vw;
+}
+
+.barra-busca input {
+  flex: 1;
+  width: 0;
+  height: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(20px, 2vw, 38px);
+}
+
+.barra-busca input::placeholder {
+  color: #888888;
+}
+
+.barra-busca button {
+  width: clamp(40px, 4vw, 76px);
+  height: clamp(40px, 4vw, 76px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+.barra-busca button svg {
+  width: 75%;
+  height: 75%;
+}
+
+// TÍTULO DOS RESULTADOS
+
+.titulo-resultados {
+  position: absolute;
+  left: 14.86vw;
+  top: 29.10vh;
+  margin: 0;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 800;
+  text-align: left;
+}
+
+// RESULTADOS DE USUÁRIOS
+
+.resultado-usuario {
+  position: absolute;
+  left: 14.93vw;
+  width: calc((84.86vw - 3.2vw) / 3);
+  height: 11.72vh;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+  padding: 0;
+  background-color: #edffa4;
+  border: none;
+  border-radius: 53px;
+  cursor: pointer;
+}
+
+.foto-usuario {
+  position: absolute;
+  left: 7%;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 20.41%;
+  aspect-ratio: 1 / 1;
+  background-color: #b9b9b9;
+  border-radius: 50%;
+}
+
+.nome-usuario {
+  position: absolute;
+  left: 30%;
+  top: 16.67%;
+  color: #000000;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(22px, 2.5vw, 48px);
+  font-weight: 700;
+  text-align: left;
+}
+
+.resultado-usuario:hover {
+  filter: brightness(0.97);
+}
+
+// RESULTADOS DE POSTS
+
+.resultado-post {
+  position: absolute;
+  left: 14.93vw;
+  display: flex;
+  align-items: flex-start;
+  gap: 2vw;
+}
+
+.imagem-post {
+  flex-shrink: 0;
+  width: 24.03vw;
+  height: 24.80vh;
+  background-color: #b9b9b9;
+}
+
+.informacoes-post {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.5vh;
+  color: #2b2b87;
+  font-family: "Poppins", sans-serif;
+  font-size: clamp(28px, 2.5vw, 48px);
+  font-weight: 800;
+}
+
+.informacoes-post p {
+  margin: 0;
+}
+
+// POSIÇÕES DOS RESULTADOS COM ESPAÇAMENTO UNIFORME
+
+.usuario-1 {
+  top: 35.16vh;
+}
+
+.post-2 {
+  top: calc(35.16vh + 11.72vh + 3vh);
+}
+
+.usuario-3 {
+  top: calc(35.16vh + 11.72vh + 3vh + 24.80vh + 3vh);
+}
+
+.post-4 {
+  top: calc(35.16vh + 11.72vh + 3vh + 24.80vh + 3vh + 11.72vh + 3vh);
+}
+
+.usuario-5 {
+  top: calc(35.16vh + 11.72vh + 3vh + 24.80vh + 3vh + 11.72vh + 3vh + 24.80vh + 3vh);
+}
+
+// FAIXA INFERIOR
+
+app-faixa-inferior {
+  display: block;
+}

@@ -4,7 +4,10 @@ import { Login } from './login/login';
 import { Cadastro } from './cadastro/cadastro';
 import { Sidebar } from './components/sidebar/sidebar';
 import { Home } from './pages/home/home';
+import { Notificacoes } from './pages/notificacoes/notificacoes';
 import { Busca } from './pages/busca/busca';
+import { ResultadosBusca } from './pages/resultados-busca/resultados-busca';
+import { ResultadosNaoEncontrados } from './pages/resultados-nao-encontrados/resultados-nao-encontrados';
 import { Posts } from './pages/posts/posts';
 import { CriarPost } from './pages/criar-post/criar-post';
 import { VerPost } from './pages/ver-post/ver-post';
@@ -31,6 +34,7 @@ import { MensagemExclusao } from './pages/mensagem-exclusao/mensagem-exclusao';
 import { ContaExcluida } from './pages/conta-excluida/conta-excluida';
 import { Contato } from './pages/contato/contato';
 import { Especificidades } from './pages/especificidades/especificidades';
+import { TextoEspecificidadeTea } from './pages/texto-especificidade-tea/texto-especificidade-tea';
 
 export const routes: Routes = [
   {
@@ -68,16 +72,24 @@ export const routes: Routes = [
   { path: 'ler-denuncia',
     component: LerDenuncia
   },
-  {
-    path: 'home',
+  { path: 'home',
     component: Home
   },
   {
-    path: 'busca',
+    path: 'notificacoes',
+    component: Notificacoes
+  },
+  { path: 'busca',
     component: Busca
   },
-  { 
-    path: 'posts',
+  {
+    path: 'resultados-busca',
+    component: ResultadosBusca
+  },
+  { path: 'resultados-nao-encontrados',
+    component: ResultadosNaoEncontrados
+  },
+  { path: 'posts',
     component: Posts
   },
   { path: 'criar-post',
@@ -140,5 +152,9 @@ export const routes: Routes = [
   {
   path: 'especificidades',
   component: Especificidades
+},
+{
+  path: 'texto-especificidade-tea',
+  component: TextoEspecificidadeTea
 }
 ];
