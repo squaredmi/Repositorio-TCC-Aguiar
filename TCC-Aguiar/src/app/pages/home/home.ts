@@ -1,4 +1,6 @@
+
 import { Component } from '@angular/core';
+import { Router } from '@angular/router';
 import { Sidebar } from '../../components/sidebar/sidebar';
 import { FaixaInferior } from '../../components/faixa-inferior/faixa-inferior';
 
@@ -10,5 +12,11 @@ import { FaixaInferior } from '../../components/faixa-inferior/faixa-inferior';
   styleUrl: './home.scss',
 })
 export class Home {
+
+  constructor(private router: Router) {}
+
+  abrirNotificacoes(): void {
+    this.router.navigate(['/notificacoes']);
+  }
 
 }

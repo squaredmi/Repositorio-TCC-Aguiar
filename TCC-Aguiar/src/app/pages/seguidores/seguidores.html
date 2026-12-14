@@ -1,3 +1,4 @@
+
 <div class="pagina-seguidores">
   <app-sidebar></app-sidebar>
 
@@ -25,13 +26,44 @@
 
   <h2 class="titulo-seguidores">Seus Seguidores</h2>
 
+  <!-- Lista de seguidores -->
   <section class="lista-seguidores">
-    @for (seguidor of seguidores; track seguidor.id) {
-      <button class="cartao-seguidor" type="button">
-        <div class="foto-seguidor"></div>
-        <span class="nome-seguidor">{{ seguidor.nome }}</span>
-      </button>
+
+    @if (carregando) {
+      <p class="mensagem-seguidores">Carregando seguidores...</p>
     }
+
+    @else if (mensagemErro) {
+      <p class="mensagem-seguidores">{{ mensagemErro }}</p>
+    }
+
+    @else if (seguidores.length === 0) {
+      <p class="mensagem-seguidores">
+        Você ainda não possui seguidores.
+      </p>
+    }
+
+    @else {
+      @for (seguidor of seguidores; track seguidor.id) {
+        <button class="cartao-seguidor" type="button">
+
+          <div class="foto-seguidor">
+            @if (seguidor.profilePhoto) {
+              <img
+                [src]="'http://localhost:3000' + seguidor.profilePhoto"
+                [alt]="'Foto de ' + seguidor.username"
+              >
+            }
+          </div>
+
+          <span class="nome-seguidor">
+            {{ seguidor.username }}
+          </span>
+
+        </button>
+      }
+    }
+
   </section>
 
   <app-faixa-inferior></app-faixa-inferior>

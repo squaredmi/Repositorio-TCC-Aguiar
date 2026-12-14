@@ -1,3 +1,4 @@
+
 :host {
   display: block;
   width: 100%;
@@ -12,9 +13,11 @@
   box-sizing: border-box;
   overflow-x: hidden;
   background-color: #a4c7e9;
+  padding-bottom: 0;
 }
 
-// TÍTULO
+/* TÍTULO */
+
 .titulo-especificidades {
   position: absolute;
   top: clamp(12px, 2.44vh, 36px);
@@ -28,7 +31,8 @@
   text-align: center;
 }
 
-// ACCESSIBILITY
+/* ACESSIBILIDADE */
+
 .botao-microfone,
 .botao-libras {
   position: absolute;
@@ -61,11 +65,12 @@
   height: 75%;
 }
 
-// CARTÃO PRINCIPAL
+/* CARTÃO PRINCIPAL */
+
 .cartao-texto {
-  position: absolute;
-  left: 10.625vw;
-  top: 22vh;
+  position: relative;
+  margin-left: 10.625vw;
+  margin-top: 22vh;
   width: 76.39vw;
   min-height: 103.22vh;
   box-sizing: border-box;
@@ -74,7 +79,8 @@
   border-radius: 40px;
 }
 
-// NOME DA ESPECIFICIDADE
+/* NOME DA ESPECIFICIDADE */
+
 .nome-especificidade {
   margin: 0 0 2vh 0;
   color: #2b2b87;
@@ -84,7 +90,8 @@
   text-align: center;
 }
 
-// TEXTO
+/* TEXTO */
+
 .texto-principal {
   color: #000000;
   font-family: "Poppins", sans-serif;
@@ -94,7 +101,10 @@
   line-height: 1.5;
 }
 
-// FAIXA INFERIOR
+/* FAIXA INFERIOR */
+
 app-faixa-inferior {
   display: block;
+  position: relative;
+  margin-top: 0;
 }

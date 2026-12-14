@@ -32,14 +32,26 @@
       class="texto-denunciar"
       placeholder="Denuncie..."
       aria-label="Escreva sua denúncia"
+      [value]="conteudoDenuncia"
+      (input)="conteudoDenuncia = $any($event.target).value"
     ></textarea>
 
   </section>
 
   <!-- Botão enviar -->
-  <button class="botao-enviar" type="button">
-    Enviar!
+  <button
+    class="botao-enviar"
+    type="button"
+    (click)="enviarDenuncia()"
+    [disabled]="enviando"
+  >
+    {{ enviando ? 'Enviando...' : 'Enviar!' }}
   </button>
+
+  <!-- Mensagem de sucesso ou erro -->
+  <p *ngIf="mensagem" class="mensagem-denuncia">
+    {{ mensagem }}
+  </p>
 
   <app-faixa-inferior></app-faixa-inferior>
 

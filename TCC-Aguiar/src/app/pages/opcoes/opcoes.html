@@ -6,10 +6,6 @@
 
   <section class="caixa-opcoes">
 
-    <button type="button" class="opcao">Alterar nome de usuário</button>
-
-    <button type="button" class="opcao">Alterar senha</button>
-
     <button
   type="button"
   class="opcao"
@@ -18,11 +14,23 @@
   Curtidas
 </button>
 
-    <button type="button" class="opcao">Fazer uma denúncia</button>
+    <button
+  type="button"
+  class="opcao"
+  (click)="router.navigate(['/denuncia'])"
+>
+  Fazer uma denúncia
+</button>
 
     <button type="button" class="opcao" (click)="sairDaConta()">Sair da conta</button>
 
-    <button type="button" class="opcao">Excluir conta</button>
+    <button
+  type="button"
+  class="opcao"
+  (click)="router.navigate(['/excluir-conta'])"
+>
+  Excluir conta
+</button>
 
   </section>
 

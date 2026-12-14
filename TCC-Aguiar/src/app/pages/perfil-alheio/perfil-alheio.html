@@ -62,13 +62,23 @@
   </section>
 
   <!-- Ações sociais -->
-  <button class="cartao-informacao amigos" type="button">
-    Adicionar Amizade
-  </button>
+  <button
+  class="cartao-informacao amigos"
+  type="button"
+  (click)="alternarAmizade()"
+  [disabled]="carregandoAmizade"
+>
+  {{ carregandoAmizade ? 'Carregando...' : (amigo ? 'Remover Amizade' : 'Adicionar Amizade') }}
+</button>
 
-  <button class="cartao-informacao seguidores" type="button">
-    Seguir
-  </button>
+  <button
+  class="cartao-informacao seguidores"
+  type="button"
+  (click)="alternarFollow()"
+  [disabled]="carregandoFollow"
+>
+  {{ carregandoFollow ? 'Carregando...' : (seguindo ? 'Deixar de seguir' : 'Seguir') }}
+</button>
 
   <!-- Biografia -->
   <section class="cartao-bio">
@@ -83,10 +93,6 @@
 
   </section>
 
-  <!-- Ver publicações -->
-  <button class="botao-ver-posts" type="button">
-    Ver Posts
-  </button>
 
   <app-faixa-inferior></app-faixa-inferior>
 

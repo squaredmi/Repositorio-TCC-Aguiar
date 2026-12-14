@@ -37,6 +37,10 @@ import { ContaExcluida } from './pages/conta-excluida/conta-excluida';
 import { Contato } from './pages/contato/contato';
 import { Especificidades } from './pages/especificidades/especificidades';
 import { TextoEspecificidadeTea } from './pages/texto-especificidade-tea/texto-especificidade-tea';
+import { TextoEspecificidadeTdah } from './pages/texto-especificidade-tdah/texto-especificidade-tdah';
+import { TextoEspecificidadeDislexia } from './pages/texto-especificidade-dislexia/texto-especificidade-dislexia';
+import { TextoEspecificidadeDiscalculia } from './pages/texto-especificidade-discalculia/texto-especificidade-discalculia';
+import { TextoEspecificidadeTourette } from './pages/texto-especificidade-tourette/texto-especificidade-tourette';
 
 export const routes: Routes = [
   {
@@ -77,7 +81,7 @@ export const routes: Routes = [
     component: DenunciasAdmin,
     canActivate: [authGuard]
   },
-  { path: 'ler-denuncia',
+  { path: 'ler-denuncia/:id',
     component: LerDenuncia,
     canActivate: [authGuard]
   },
@@ -174,7 +178,7 @@ export const routes: Routes = [
     component: ExcluirConta,
     canActivate: [authGuard]
   },
-  { path: 'mensagem-exclusao',
+  { path: 'mensagem-exclusao/:id',
     component: MensagemExclusao,
     canActivate: [authGuard]
   },
@@ -196,5 +200,26 @@ export const routes: Routes = [
   path: 'texto-especificidade-tea',
   component: TextoEspecificidadeTea,
   canActivate: [authGuard]
-}
+},
+
+{
+  path: 'texto-especificidade-tdah',
+  component: TextoEspecificidadeTdah,
+  canActivate: [authGuard]
+},
+{
+  path: 'texto-especificidade-dislexia',
+  component: TextoEspecificidadeDislexia,
+  canActivate: [authGuard]
+},
+{
+  path: 'texto-especificidade-discalculia',
+  component: TextoEspecificidadeDiscalculia,
+  canActivate: [authGuard]
+},
+{
+  path: 'texto-especificidade-tourette',
+  component: TextoEspecificidadeTourette,
+  canActivate: [authGuard]
+},
 ];

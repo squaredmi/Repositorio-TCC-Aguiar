@@ -9,6 +9,7 @@ import { Observable } from 'rxjs';
 export class UserService {
 
   private readonly apiUrl = 'http://localhost:3000/api/users';
+  private readonly reportsUrl = 'http://localhost:3000/api/reports';
 
   constructor(private http: HttpClient) {}
 
@@ -16,14 +17,30 @@ export class UserService {
   getMe(): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/me`);
   }
+  // Exclui a própria conta.
+  deleteMe(password: string): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/me`, {
+      body: { password }
+    });
+  }
+  // Lista todos os usuários cadastrados (somente administradores).
+  getAllUsers(): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/`);
+  }
+
+  // Exclui a conta de um usuário pela área administrativa.
+  deleteUserById(id: number, password: string, message: string): Observable<any> {
+    return this.http.delete<any>(`${this.apiUrl}/${id}`, {
+      body: { password, message }
+    });
+  }
 
   // Pesquisa usuários pelo username.
-searchUsers(username: string): Observable<any> {
-  return this.http.get<any>(`${this.apiUrl}/search`, {
-    params: { username }
-  });
-}
-
+  searchUsers(username: string): Observable<any> {
+    return this.http.get<any>(`${this.apiUrl}/search`, {
+      params: { username }
+    });
+  }
 
   // Pesquisa usuários e publicações pelo mesmo termo.
   searchAll(query: string): Observable<any> {
@@ -32,12 +49,10 @@ searchUsers(username: string): Observable<any> {
     });
   }
 
-
   // Busca o perfil de outro usuário pelo ID.
   getUserById(id: number): Observable<any> {
     return this.http.get<any>(`${this.apiUrl}/${id}`);
   }
-
 
   // Atualiza os dados do próprio perfil.
   updateMe(dados: {
@@ -61,4 +76,13 @@ searchUsers(username: string): Observable<any> {
     return this.http.delete<any>(`${this.apiUrl}/me/photo`);
   }
 
+  // Lista todas as denúncias (somente administradores).
+  getAllReports(): Observable<any> {
+    return this.http.get<any>(this.reportsUrl);
+  }
+
+  // Busca uma denúncia específica pelo ID (somente administradores).
+  getReportById(id: number): Observable<any> {
+    return this.http.get<any>(`${this.reportsUrl}/${id}`);
+  }
 }

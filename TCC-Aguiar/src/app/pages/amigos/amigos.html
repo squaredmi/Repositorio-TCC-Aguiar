@@ -1,3 +1,4 @@
+
 <div class="pagina-amigos">
 
   <app-sidebar></app-sidebar>
@@ -30,16 +31,39 @@
   <!-- Lista de amigos -->
   <section class="lista-amigos">
 
-    @for (amigo of amigos; track amigo.id) {
-      <button class="cartao-amigo" type="button">
+    @if (carregando) {
+      <p class="mensagem-amigos">Carregando amigos...</p>
+    }
 
-        <div class="foto-amigo"></div>
+    @else if (mensagemErro) {
+      <p class="mensagem-amigos">{{ mensagemErro }}</p>
+    }
 
-        <span class="nome-amigo">
-          {{ amigo.nome }}
-        </span>
+    @else if (amigos.length === 0) {
+      <p class="mensagem-amigos">
+        Você ainda não adicionou ninguém à sua lista de amigos.
+      </p>
+    }
 
-      </button>
+    @else {
+      @for (amigo of amigos; track amigo.id) {
+        <button class="cartao-amigo" type="button">
+
+          <div class="foto-amigo">
+            @if (amigo.profilePhoto) {
+              <img
+                [src]="'http://localhost:3000' + amigo.profilePhoto"
+                [alt]="'Foto de ' + amigo.username"
+              >
+            }
+          </div>
+
+          <span class="nome-amigo">
+            {{ amigo.username }}
+          </span>
+
+        </button>
+      }
     }
 
   </section>

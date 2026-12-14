@@ -8,7 +8,7 @@
   <!-- ACESSIBILIDADE -->
   <button class="botao-microfone" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
-    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <rect x="9" y="2" width="6" height="13" rx="3"></rect>
       <path d="M5 11a7 7 0 0 0 14 0"></path>
       <path d="M12 18v4M8 22h8"></path>
@@ -17,7 +17,7 @@
 
   <button class="botao-libras" type="button">
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
-    stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+      stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
       <path d="M8 12V5a1.5 1.5 0 0 1 3 0v6"></path>
       <path d="M11 10V3.5a1.5 1.5 0 0 1 3 0V11"></path>
       <path d="M14 10V5a1.5 1.5 0 0 1 3 0v8"></path>
@@ -28,19 +28,45 @@
   <!-- LISTA DE NOTIFICAÇÕES -->
   <div class="lista-notificacoes">
 
-    @for (notificacao of notificacoes; track $index) {
-      <div class="cartao-notificacao">
+    @if (carregando) {
+      <p class="mensagem-notificacoes">Carregando notificações...</p>
+    }
 
-        <div class="foto-notificacao"></div>
+    @else if (erro) {
+      <p class="mensagem-notificacoes">{{ erro }}</p>
+    }
 
-        <div class="conteudo-notificacao">
-          <p>
-            <span class="username-notificacao">{{ notificacao.username }}</span>
-            {{ notificacao.mensagem }}
-          </p>
+    @else if (notificacoes.length === 0) {
+      <p class="mensagem-notificacoes">
+        Você ainda não possui notificações.
+      </p>
+    }
+
+    @else {
+      @for (notificacao of notificacoes; track notificacao.id) {
+
+        <div class="cartao-notificacao">
+
+          <div class="foto-notificacao">
+            @if (notificacao.actorProfilePhoto) {
+              <img
+                [src]="'http://localhost:3000' + notificacao.actorProfilePhoto"
+                [alt]="'Foto de ' + notificacao.actorUsername">
+            }
+          </div>
+
+          <div class="conteudo-notificacao">
+            <p>
+              <span class="username-notificacao">
+                {{ notificacao.actorUsername }}
+              </span>
+              {{ getMensagem(notificacao.type) }}
+            </p>
+          </div>
+
         </div>
 
-      </div>
+      }
     }
 
   </div>

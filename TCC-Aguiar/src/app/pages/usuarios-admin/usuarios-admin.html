@@ -1,3 +1,4 @@
+
 <div class="pagina-usuarios-admin">
   <app-sidebar></app-sidebar>
 
@@ -52,19 +53,46 @@
   </div>
 
   <section class="lista-usuarios">
-    @for (usuario of usuarios; track usuario.id) {
-      <div class="cartao-usuario">
-        <div class="foto-usuario"></div>
 
-        <span class="nome-usuario">
-          {{ usuario.nome }}
-        </span>
-
-        <button class="ver-mais" type="button">
-          Ver Mais
-        </button>
-      </div>
+    @if (carregando) {
+      <p>Carregando usuários...</p>
     }
+
+    @else if (mensagemErro) {
+      <p>{{ mensagemErro }}</p>
+    }
+
+    @else if (usuarios.length === 0) {
+      <p>Nenhum usuário cadastrado.</p>
+    }
+
+    @else {
+      @for (usuario of usuarios; track usuario.id) {
+        <div class="cartao-usuario">
+
+          <div class="foto-usuario">
+            @if (usuario.profilePhoto) {
+              <img
+                [src]="'http://localhost:3000' + usuario.profilePhoto"
+                [alt]="'Foto de ' + usuario.username"
+              >
+            }
+          </div>
+
+          <div class="informacoes-usuario">
+            <span class="nome-usuario">
+              {{ usuario.username }}
+            </span>
+
+            <span class="tipo-usuario">
+              {{ usuario.role === 'admin' ? 'Administrador' : 'Usuário' }}
+            </span>
+          </div>
+
+        </div>
+      }
+    }
+
   </section>
 
   <app-faixa-inferior></app-faixa-inferior>

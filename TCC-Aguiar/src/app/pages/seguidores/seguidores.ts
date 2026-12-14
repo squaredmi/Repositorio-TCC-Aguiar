@@ -1,6 +1,8 @@
-import { Component } from '@angular/core';
+
+import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
 import { Sidebar } from '../../components/sidebar/sidebar';
 import { FaixaInferior } from '../../components/faixa-inferior/faixa-inferior';
+import { FollowService } from '../../services/followService';
 
 @Component({
   selector: 'app-seguidores',
@@ -9,22 +11,34 @@ import { FaixaInferior } from '../../components/faixa-inferior/faixa-inferior';
   templateUrl: './seguidores.html',
   styleUrl: './seguidores.scss',
 })
-export class Seguidores {
-  seguidores = [
-    { id: 1, nome: 'Username01' },
-    { id: 2, nome: 'Username02' },
-    { id: 3, nome: 'Username03' },
-    { id: 4, nome: 'Username04' },
-    { id: 5, nome: 'Username05' },
-    { id: 6, nome: 'Username06' },
-    { id: 7, nome: 'Username07' },
-    { id: 8, nome: 'Username08' },
-    { id: 9, nome: 'Username09' },
-    { id: 10, nome: 'Username10' },
-    { id: 11, nome: 'Username11' },
-    { id: 12, nome: 'Username12' },
-    { id: 13, nome: 'Username13' },
-    { id: 14, nome: 'Username14' },
-    { id: 15, nome: 'Username15' },
-  ];
+export class Seguidores implements OnInit {
+
+  seguidores: any[] = [];
+  carregando = true;
+  mensagemErro = '';
+
+  constructor(
+    private followService: FollowService,
+    private cdr: ChangeDetectorRef
+  ) {}
+
+  ngOnInit(): void {
+    this.carregarSeguidores();
+  }
+
+  carregarSeguidores(): void {
+    this.followService.getMyFollowers().subscribe({
+      next: (resposta) => {
+        this.seguidores = resposta;
+        this.carregando = false;
+        this.cdr.detectChanges();
+      },
+      error: (erro) => {
+        console.error('Erro ao carregar seguidores:', erro);
+        this.mensagemErro = 'Não foi possível carregar seus seguidores.';
+        this.carregando = false;
+        this.cdr.detectChanges();
+      }
+    });
+  }
 }

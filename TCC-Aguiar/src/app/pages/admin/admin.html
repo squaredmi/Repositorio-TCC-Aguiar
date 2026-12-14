@@ -1,3 +1,4 @@
+
 <div class="pagina-admin">
 
   <app-sidebar></app-sidebar>
@@ -16,7 +17,8 @@
       <input
         id="usuario"
         type="text"
-        autocomplete="off"
+        autocomplete="username"
+        [(ngModel)]="username"
       >
     </div>
 
@@ -25,12 +27,22 @@
       <input
         id="senha"
         type="password"
-        autocomplete="off"
+        autocomplete="current-password"
+        [(ngModel)]="password"
       >
     </div>
 
-    <button type="button" class="botao-entrar">
-      Entrar
+    <p *ngIf="mensagemErro" class="mensagem-erro">
+      {{ mensagemErro }}
+    </p>
+
+    <button
+      type="button"
+      class="botao-entrar"
+      (click)="entrar()"
+      [disabled]="carregando"
+    >
+      {{ carregando ? 'Verificando...' : 'Entrar' }}
     </button>
 
   </section>

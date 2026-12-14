@@ -1,4 +1,3 @@
-
 <div class="pagina-ler-denuncia">
 
   <app-sidebar></app-sidebar>
@@ -25,12 +24,31 @@
     </svg>
   </button>
 
-  <!-- Cartão de leitura da denúncia -->
   <section class="cartao-ler-denuncia">
 
-    <p class="texto-ler-denuncia">
-      Denúncia
-    </p>
+    @if (carregando) {
+      <p class="texto-ler-denuncia">Carregando denúncia...</p>
+    }
+
+    @else if (mensagemErro) {
+      <p class="texto-ler-denuncia">{{ mensagemErro }}</p>
+    }
+
+    @else if (denuncia) {
+      <div class="conteudo-denuncia">
+
+        <h2>Denúncia #{{ denuncia.id }}</h2>
+
+        <p><strong>Denunciada por:</strong> {{ denuncia.reporterName }} ({{ denuncia.reporterUsername }})</p>
+
+        <p><strong>Data:</strong> {{ denuncia.createdAt | date:'dd/MM/yyyy HH:mm' }}</p>
+
+        <p><strong>Relato:</strong></p>
+
+        <p class="texto-relato">{{ denuncia.content }}</p>
+
+      </div>
+    }
 
   </section>
 

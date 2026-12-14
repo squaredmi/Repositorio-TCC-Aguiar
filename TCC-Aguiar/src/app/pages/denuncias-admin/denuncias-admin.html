@@ -1,10 +1,11 @@
+
 <div class="pagina-denuncias-admin">
 
   <app-sidebar></app-sidebar>
 
   <h1 class="titulo-admin">Admin</h1>
 
-<!-- Botões de acessibilidade -->
+  <!-- Botões de acessibilidade -->
   <button class="botao-microfone" type="button" aria-label="Microfone">
     <svg viewBox="0 0 24 24" fill="none" stroke="black"
       stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -28,19 +29,37 @@
 
   <section class="lista-denuncias">
 
-   @for (denuncia of denuncias; track denuncia.id) {
-  <button class="cartao-denuncia" type="button">
+    @if (carregando) {
+      <p>Carregando denúncias...</p>
+    }
 
-    <div class="foto-denuncia"></div>
+    @else if (mensagemErro) {
+      <p>{{ mensagemErro }}</p>
+    }
 
-    <span class="texto-denuncia">
-      Denúncia de
-      <br>
-      {{ denuncia.nome }}
-    </span>
+    @else if (denuncias.length === 0) {
+      <p>Nenhuma denúncia recebida.</p>
+    }
 
-  </button>
-}
+    @else {
+      @for (denuncia of denuncias; track denuncia.id) {
+        <button
+  class="cartao-denuncia"
+  type="button"
+  (click)="abrirDenuncia(denuncia.id)"
+>
+
+          <div class="foto-denuncia"></div>
+
+          <span class="texto-denuncia">
+            Denúncia de
+            <br>
+            {{ denuncia.reporterUsername }}
+          </span>
+
+        </button>
+      }
+    }
 
   </section>
 

@@ -34,21 +34,21 @@
   </button>
 
   <!-- Opção de mostrar ou ocultar o indicador -->
-<button
-  class="alternar-neurodivergente"
-  type="button"
-  [hidden]="!modoEdicao"
-  (click)="neurodivergenteEditado = !neurodivergenteEditado"
->
-  {{ neurodivergenteEditado ? 'Ocultar indicador' : 'Mostrar indicador' }}
-</button>
+  <button
+    class="alternar-neurodivergente"
+    type="button"
+    [hidden]="!modoEdicao"
+    (click)="neurodivergenteEditado = !neurodivergenteEditado"
+  >
+    {{ neurodivergenteEditado ? 'Ocultar indicador' : 'Mostrar indicador' }}
+  </button>
 
-<div
-  class="indicador-neurodivergente"
-  [hidden]="modoEdicao ? !neurodivergenteEditado : !usuario?.neurodivergent"
->
-  Usuário Neurodivergente
-</div>
+  <div
+    class="indicador-neurodivergente"
+    [hidden]="modoEdicao ? !neurodivergenteEditado : !usuario?.neurodivergent"
+  >
+    Usuário Neurodivergente
+  </div>
 
   <section class="cartao-usuario">
 
@@ -74,24 +74,24 @@
     </div>
 
     <button
-  class="remover-foto"
-  type="button"
-  [hidden]="!modoEdicao || (!usuario?.profilePhoto && !previewFoto)"
-  (click)="removerFotoPerfil()"
-  title="Remover foto"
-  aria-label="Remover foto"
->
-  <svg viewBox="0 0 24 24" width="19" height="19">
-    <path
-      d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"
-      fill="none"
-      stroke="currentColor"
-      stroke-width="2"
-      stroke-linecap="round"
-      stroke-linejoin="round"
-    />
-  </svg>
-</button>
+      class="remover-foto"
+      type="button"
+      [hidden]="!modoEdicao || (!usuario?.profilePhoto && !previewFoto)"
+      (click)="removerFotoPerfil()"
+      title="Remover foto"
+      aria-label="Remover foto"
+    >
+      <svg viewBox="0 0 24 24" width="19" height="19">
+        <path
+          d="M3 6h18M8 6V4h8v2m3 0-1 14H6L5 6m4 4v7m6-7v7"
+          fill="none"
+          stroke="currentColor"
+          stroke-width="2"
+          stroke-linecap="round"
+          stroke-linejoin="round"
+        />
+      </svg>
+    </button>
 
     <p class="username-usuario">
       @{{ usuario?.username }}
@@ -99,8 +99,22 @@
 
   </section>
 
-  <div class="cartao-informacao amigos">Amigos</div>
-  <div class="cartao-informacao seguidores">Seguidores</div>
+  <!-- Botões de amigos e seguidores -->
+  <button
+    class="cartao-informacao amigos"
+    type="button"
+    (click)="abrirAmigos()"
+  >
+    Amigos
+  </button>
+
+  <button
+    class="cartao-informacao seguidores"
+    type="button"
+    (click)="abrirSeguidores()"
+  >
+    Seguidores
+  </button>
 
   <section class="cartao-bio">
 
@@ -148,7 +162,7 @@
     </svg>
   </button>
 
-  <button class="botao-ver-posts" type="button">Ver Posts</button>
+  
 
   <app-faixa-inferior></app-faixa-inferior>
 

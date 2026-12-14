@@ -1,5 +1,6 @@
 
 import { Component, OnInit, ChangeDetectorRef } from '@angular/core';
+import { Router } from '@angular/router';
 import { Sidebar } from '../../components/sidebar/sidebar';
 import { FaixaInferior } from '../../components/faixa-inferior/faixa-inferior';
 import { UserService } from '../../services/user.service';
@@ -27,6 +28,7 @@ export class Perfil implements OnInit {
 
   constructor(
     private userService: UserService,
+    private router: Router,
     private cdr: ChangeDetectorRef
   ) {}
 
@@ -47,6 +49,14 @@ export class Perfil implements OnInit {
         this.mensagemErro = 'Não foi possível carregar o perfil.';
       }
     });
+  }
+
+  abrirAmigos(): void {
+    this.router.navigate(['/amigos']);
+  }
+
+  abrirSeguidores(): void {
+    this.router.navigate(['/seguidores']);
   }
 
   abrirEdicao(): void {

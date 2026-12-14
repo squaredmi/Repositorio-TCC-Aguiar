@@ -3,6 +3,15 @@ import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { Observable } from 'rxjs';
 
+export interface LoginResponse {
+  message: string;
+  token: string;
+  user: {
+    id: number;
+    role: 'user' | 'admin';
+  };
+}
+
 @Injectable({
   providedIn: 'root'
 })
@@ -12,8 +21,8 @@ export class AuthService {
 
   constructor(private http: HttpClient) {}
 
-  login(identifier: string, password: string): Observable<any> {
-    return this.http.post<any>(`${this.apiUrl}/login`, {
+  login(identifier: string, password: string): Observable<LoginResponse> {
+    return this.http.post<LoginResponse>(`${this.apiUrl}/login`, {
       identifier,
       password
     });
@@ -34,5 +43,5 @@ export class AuthService {
   logout(): void {
     localStorage.removeItem('token');
   }
-  
+
 }
